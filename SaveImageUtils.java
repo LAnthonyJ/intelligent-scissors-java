@@ -11,16 +11,16 @@ public class SaveImageUtils {
         }
 
         JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("保存抠图");
+        fileChooser.setDialogTitle("Save Cutout");
         int userSelection = fileChooser.showSaveDialog(parentFrame);
 
         if (userSelection == JFileChooser.APPROVE_OPTION) {
             File fileToSave = fileChooser.getSelectedFile();
             try {
                 ImageIO.write(croppedImage, "png", fileToSave);
-                JOptionPane.showMessageDialog(parentFrame, "保存成功");
+                JOptionPane.showMessageDialog(parentFrame, "Image saved");
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(parentFrame, "保存失败：" + ex.getMessage());
+                JOptionPane.showMessageDialog(parentFrame, "Could not save image: " + ex.getMessage());
             }
         }
     }

@@ -48,8 +48,8 @@ java -cp "build:algs4/algs4.jar" IntelligentScissorsGUI
 
 <img src="workbench.png?v=1283548" width="426" alt="English-labeled preview of the Swing app tracing the lower left edge of the leaf in red.">
 
-1. Open **File → Open Image** (文件 → 打开图像) and select `leaf-sample.png` from the repository root.
+1. Open **File → Open Image** and select `leaf-sample.png` from the repository root.
 2. Click the leaf's edge to place your first anchor. Move the cursor along the rim and click near bends to fix each segment in place.
-3. Return near the first anchor and double-click to close the outline. In the cutout window, click **Save** (保存) and give the file a `.png` extension.
+3. Return near the first anchor and double-click to close the outline. In the cutout window, click **Save** and give the file a `.png` extension.
 
 For this version, use a **square image**. The pathfinder initializes the first dimension of its arrays using the image height. On rectangular inputs this can leave paths incomplete or cause an out-of-bounds error.

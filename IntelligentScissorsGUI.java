@@ -40,12 +40,12 @@ public class IntelligentScissorsGUI extends JFrame {
     }
 
     private void initGUI() {
-        // 创建菜单栏
+        // Build the menu bar
         JMenuBar menuBar = new JMenuBar();
-        JMenu fileMenu = new JMenu("文件");
-        JMenuItem openItem = new JMenuItem("打开图像");
-        JMenuItem saveItem = new JMenuItem("保存原始图像");
-        JMenuItem saveCroppedItem = new JMenuItem("保存抠图");
+        JMenu fileMenu = new JMenu("File");
+        JMenuItem openItem = new JMenuItem("Open Image");
+        JMenuItem saveItem = new JMenuItem("Save Original Image");
+        JMenuItem saveCroppedItem = new JMenuItem("Save Cutout");
         openItem.addActionListener(this::openImage);
         saveItem.addActionListener(this::saveOriginalImageActionPerformed);
         saveCroppedItem.addActionListener(e -> showCroppedImage());
@@ -54,11 +54,11 @@ public class IntelligentScissorsGUI extends JFrame {
         fileMenu.add(saveCroppedItem);
         menuBar.add(fileMenu);
 
-        // 创建状态栏
-        statusLabel = new JLabel("就绪");
+        // Build the status bar
+        statusLabel = new JLabel("Ready");
         add(statusLabel, BorderLayout.SOUTH);
 
-        // 创建图像显示区域
+        // Create the image view
         imageLabel = new JLabel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -77,7 +77,7 @@ public class IntelligentScissorsGUI extends JFrame {
                         if (!pathFinder.isPathClosed(path)) {
                             if (path.size() > 0 && origin_point != null) {
                                 List<Point> closingPath = pathFinder.getPathTo(origin_point);
-                                // 添加同步块
+                                // Synchronize access to the path
                                 synchronized (path) {
                                     for (Point p : closingPath) {
                                         path.add(new java.awt.Point(p.x, p.y));
@@ -98,14 +98,14 @@ public class IntelligentScissorsGUI extends JFrame {
                         }
                         new Thread(() -> pathFinder.calculatePaths(pre_seed)).start();
                         List<Point> last_path = pathFinder.getPathTo(seedPoint);
-                        // 添加同步块
+                        // Synchronize access to the path
                         synchronized (path) {
                             for (Point p : last_path) {
                                 path.add(new java.awt.Point(p.x, p.y));
                             }
                         }
                         new Thread(() -> pathFinder.calculatePaths(seedPoint)).start();
-                        updateStatus("种子点已设置: " + seedPoint);
+                        updateStatus("Anchor set: " + seedPoint);
                         pathHistory.add(seedPoint);
                     }
                 }
@@ -115,7 +115,7 @@ public class IntelligentScissorsGUI extends JFrame {
             @Override
             public void mouseMoved(MouseEvent e) {
                 if (!isDrawingFinished) {
-                    // 确保获取的是图像内的正确坐标
+                    // Convert the cursor position to image coordinates
                     currentPoint = snapToEdge(new Point(e.getX() - imageLabel.getX(), e.getY() - imageLabel.getY()));
                     imageLabel.repaint();
                     pathHistory.add(currentPoint);
@@ -153,9 +153,9 @@ public class IntelligentScissorsGUI extends JFrame {
                 imageLabel.setPreferredSize(new Dimension(
                         originalImage.getWidth(), originalImage.getHeight()));
                 repaint();
-                updateStatus("已加载图像: " + fc.getSelectedFile().getName());
+                updateStatus("Loaded image: " + fc.getSelectedFile().getName());
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "图像加载失败");
+                JOptionPane.showMessageDialog(this, "Could not load the image");
             }
         }
     }
@@ -232,7 +232,7 @@ public class IntelligentScissorsGUI extends JFrame {
         if (currentPoint == null) return;
 
         seedPoint = currentPoint;
-        // 添加同步块
+        // Synchronize access to the path
         synchronized (path) {
             path.addAll(pathFinder.getPathTo(seedPoint));
         }
@@ -242,32 +242,32 @@ public class IntelligentScissorsGUI extends JFrame {
             pathFinder.calculatePaths(seedPoint);
             SwingUtilities.invokeLater(() -> {
                 imageLabel.repaint();
-                statusLabel.setText("新种子点创建：" + seedPoint);
+                statusLabel.setText("New anchor: " + seedPoint);
             });
         }).start();
     }
 
     private void saveOriginalImageActionPerformed(ActionEvent e) {
-        JOptionPane.showMessageDialog(this, "保存原始图像功能未实现");
+        JOptionPane.showMessageDialog(this, "Saving the original image is not implemented.");
     }
 
     private void showCroppedImage() {
         if (path.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "尚未完成抠图路径绘制");
+            JOptionPane.showMessageDialog(this, "Close the selection outline before saving.");
             return;
         }
         BufferedImage[] images = CroppingUtils.cropImage(originalImage, path);
         if (images != null) {
-            // 更新显示的原图
+            // Refresh the image view
             originalImage = images[0];
             imageLabel.repaint();
 
-            // 显示抠下的图像弹窗
+            // Open the cutout preview
             JFrame croppedFrame = new JFrame("Cropped Image");
             croppedFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
             JLabel croppedLabel = new JLabel(new ImageIcon(images[1]));
-            JButton saveButton = new JButton("保存");
+            JButton saveButton = new JButton("Save");
             saveButton.addActionListener(evt -> {
                 SaveImageUtils.saveCroppedImage(images[1], croppedFrame);
             });

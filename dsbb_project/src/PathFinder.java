@@ -15,7 +15,7 @@ public class PathFinder {
     }
 
     public void calculatePaths(Point seed) {
-        // 初始化数据结构
+        // Initialize the search state
         for (int y = 0; y < processor.getHeight(); y++) {
             Arrays.fill(costMap[y], MAX_COST);
             Arrays.fill(cameFrom[y], null);
@@ -26,7 +26,7 @@ public class PathFinder {
 //        }
         costMap[seed.x][seed.y] = 0;
 
-        // 使用优先队列优化
+        // Use a priority queue
         IndexMinPQ<Float> pq = new IndexMinPQ<>(processor.getWidth() * processor.getHeight());
         pq.insert(toIndex(seed.x, seed.y), 0f);
 
@@ -34,7 +34,7 @@ public class PathFinder {
             int minIndex = pq.delMin();
             Point current = toPoint(minIndex);
 
-            // 遍历8邻域
+            // Visit all eight neighbors
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dy = -1; dy <= 1; dy++) {
                     if (dx == 0 && dy == 0) continue;
@@ -60,7 +60,7 @@ public class PathFinder {
 
     private float getMoveCost(Point from, Point to) {
         float gradient = processor.getGradient(to.x, to.y);
-        return 1.0f / (1.0f + gradient);  // 梯度越大，成本越低
+        return 1.0f / (1.0f + gradient);  // Stronger gradients cost less to traverse
     }
 
     public List<Point> getPathTo(Point target) {
@@ -92,7 +92,7 @@ public class PathFinder {
         }
         Point start = path.get(0);
         Point end = path.get(path.size() - 1);
-        // 简单判断起点和终点距离较近视为闭环，实际可采用更精确算法
+        // Treat nearby endpoints as a closed path
         return Math.sqrt(Math.pow(start.x - end.x, 2) + Math.pow(start.y - end.y, 2)) < 10;
     }
 }

@@ -14,7 +14,7 @@ public class ImageProcessor {
     }
 
     private void calculateGradients(BufferedImage image) {
-        // Sobel算子核
+        // Sobel kernels
         final int[][] sobelX = {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}};
         final int[][] sobelY = {{-1, -2, -1}, {0, 0, 0}, {1, 2, 1}};
 
@@ -22,7 +22,7 @@ public class ImageProcessor {
             for (int x = 1; x < width - 1; x++) {
                 float gx = 0, gy = 0;
 
-                // 3x3邻域计算
+                // 3x3 neighborhood
                 for (int dy = -1; dy <= 1; dy++) {
                     for (int dx = -1; dx <= 1; dx++) {
                         Color color = new Color(image.getRGB(x + dx, y + dy));
@@ -54,7 +54,7 @@ public class ImageProcessor {
 //        for (int y = 0; y < height; y++) {
 //            for (int x = 0; x < width; x++) {
 //                Color color = new Color(original.getRGB(x, y));
-//                // 使用加权平均公式计算灰度值（推荐公式）[2,3,4](@ref)
+//                // Use a weighted average for grayscale conversion[2,3,4](@ref)
 //                float grayValue = color.getRed() * 0.299f
 //                        + color.getGreen() * 0.587f
 //                        + color.getBlue() * 0.114f;
@@ -63,7 +63,7 @@ public class ImageProcessor {
 //            }
 //        }
 //
-//        // 保存灰度图[3,4](@ref)
+//        // Store the grayscale image[3,4](@ref)
 //        ImageIO.write(grayImage, "PNG", new File("gray_output.png"));
 //        return grayImage;
 //    }

@@ -9,28 +9,28 @@ public class CroppingUtils {
             return null;
         }
 
-        // 创建多边形
+        // Build the selection polygon
         Polygon polygon = new Polygon();
         for (java.awt.Point p : path) {
             polygon.addPoint(p.x, p.y);
         }
 
-        // 创建区域并与图像边界相交
+        // Intersect the selection with the image bounds
         Area area = new Area(polygon);
         Rectangle imageBounds = new Rectangle(0, 0, originalImage.getWidth(), originalImage.getHeight());
         area.intersect(new Area(imageBounds));
 
-        // 在原图上绘制半透明红色的截取区域
+        // Draw the selection overlay on the original image
         BufferedImage resultImage = new BufferedImage(originalImage.getWidth(), originalImage.getHeight(), originalImage.getType());
         Graphics2D g2dResult = resultImage.createGraphics();
         g2dResult.drawImage(originalImage, 0, 0, null);
-        // 设置 30% 透明度的红色
+        // Use red at 30% opacity
         Color semiTransparentRed = new Color(255, 0, 0, (int) (255 * 0.3));
         g2dResult.setColor(semiTransparentRed);
         g2dResult.fill(area);
         g2dResult.dispose();
 
-        // 创建一个与原始图像大小相同的透明背景的 BufferedImage
+        // Create a transparent image with the original dimensions BufferedImage
         BufferedImage croppedImageFullSize = new BufferedImage(originalImage.getWidth(), originalImage.getHeight(), BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2dCroppedFullSize = croppedImageFullSize.createGraphics();
         g2dCroppedFullSize.setClip(area);
