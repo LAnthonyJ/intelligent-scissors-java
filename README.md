@@ -2,6 +2,8 @@
 
 **Intelligent Scissors** is a Java Swing tool for cutting objects out of images. Click a point on an object's outline, then move the cursor along it. A red line follows the edges between your anchor and the cursor. Close the outline to save the selection as a transparent PNG.
 
+**Try it in one minute.** [Open the sample leaf](leaf-sample.png), [launch the editor](#run-the-app), then mark the tip and the first bend. A short path around the rim should follow the edge. Place the next anchor before a strong vein pulls the path inward.
+
 [How it works](#how-it-works) · [Run the app](#run-the-app) · [Try the leaf sample](#try-the-leaf-sample)
 
 ## How it works
@@ -17,6 +19,10 @@ The project's Java code produced the gradient map, contour, and cutout from this
 | Make the cutout | The connected paths form a polygon. Pixels inside it are copied onto a transparent canvas with the same dimensions as the source image. | [CroppingUtils.java](dsbb_project/src/CroppingUtils.java) |
 
 **Where should you place the next anchor?** Both a vein and the outer rim can register as edges. If the red line starts to follow a vein, move back along the rim and click just before the line turns inward. The next segment will start there.
+
+### Why the preview responds to the cursor
+
+I modeled the image as a grid of pixels. For a fixed anchor the shortest-path tree can serve many cursor positions. The visible line follows predecessor links back to that anchor. Dijkstra takes O(V log V) time with a binary heap on this bounded-degree grid, where V is the number of pixels. A path minimizes edge cost, so it can prefer a strong internal vein over the intended outline.
 
 ## Run the app
 
